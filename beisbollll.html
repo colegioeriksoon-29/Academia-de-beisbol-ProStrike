@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academia de Béisbol ProStrike</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --vino: #6a0f1a;
+      --rojo: #b91c1c;
+      --gris: #f5f5f5;
+      --negro: #121212;
+      --blanco: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--gris);
+      color: var(--negro);
+    }
+
+    /* NAVBAR */
+    nav {
+      background: var(--negro);
+      color: white;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 999;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    nav h1 {
+      font-weight: 700;
+      font-size: 1.6em;
+      color: var(--rojo);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: var(--rojo);
+    }
+
+    /* HERO */
+    header {
+      height: 100vh;
+      background: linear-gradient(rgba(18,18,18,0.85), rgba(106,15,26,0.7)),
+                  url('https://img.mlbstatic.com/mlb-images/image/private/t_w2208/mlb/gnwc9xw06aegqhjawjgm.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      flex-direction: column;
+      color: white;
+      padding: 0 20px;
+    }
+
+    header h2 {
+      font-size: 3em;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.1em;
+      max-width: 700px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+
+    .btn-main {
+      background: var(--rojo);
+      color: white;
+      padding: 15px 35px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-transform: uppercase;
+      transition: all 0.3s;
+    }
+
+    .btn-main:hover {
+      background: #8a101b;
+      transform: scale(1.05);
+    }
+
+    /* SOBRE NOSOTROS */
+    section {
+      max-width: 1100px;
+      margin: 100px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      color: var(--vino);
+      font-size: 2.2em;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .section-text {
+      text-align: center;
+      color: #333;
+      max-width: 850px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+      font-size: 1.1em;
+    }
+
+    .price-box {
+      background: var(--vino);
+      color: white;
+      text-align: center;
+      padding: 25px;
+      border-radius: 8px;
+      font-size: 1.4em;
+      font-weight: 600;
+      width: fit-content;
+      margin: 30px auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    /* PROGRAMAS */
+    .programas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    .card h4 {
+      color: var(--rojo);
+      margin-bottom: 10px;
+      font-size: 1.2em;
+    }
+
+    /* FORMULARIO */
+    form {
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+      max-width: 600px;
+      margin: 0 auto;
+      display: grid;
+      gap: 15px;
+    }
+
+    input, textarea {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 1em;
+    }
+
+    textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    button {
+      background: var(--vino);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: var(--rojo);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--negro);
+      color: #ccc;
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 60px;
+    }
+
+    footer a {
+      color: var(--rojo);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      header h2 { font-size: 2.3em; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <h1>ProStrike ⚾</h1>
+    <ul>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#programas">Programas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header>
+    <h2>Academia de Béisbol ProStrike</h2>
+    <p>Entrenamiento profesional, disciplina y pasión.  
+    Tu camino hacia el éxito comienza en el campo.</p>
+    <a href="#contacto" class="btn-main">Únete Hoy</a>
+  </header>
+
+  <!-- NOSOTROS -->
+  <section id="nosotros">
+    <h3 class="section-title">Sobre Nosotros</h3>
+    <p class="section-text">
+      En <strong>ProStrike</strong> transformamos el talento en resultados.  
+      Contamos con entrenadores certificados, tecnología de análisis deportivo y programas personalizados 
+      para atletas de todas las edades y niveles.  
+      Nuestro compromiso: formar jugadores con mentalidad ganadora.
+    </p>
+    <div class="price-box">💲 Costo semanal: $299 USD</div>
+  </section>
+
+  <!-- PROGRAMAS -->
+  <section id="programas">
+    <h3 class="section-title">Nuestros Programas</h3>
+    <div class="programas">
+      <div class="card">
+        <h4>💪 Preparación Física</h4>
+        <p>Optimiza tu rendimiento con rutinas adaptadas a tu posición y objetivos deportivos.</p>
+      </div>
+      <div class="card">
+        <h4>⚾ Entrenamiento Técnico</h4>
+        <p>Perfecciona tu técnica de bateo, lanzamiento, defensa y estrategias avanzadas.</p>
+      </div>
+      <div class="card">
+        <h4>🎯 Mentalidad Ganadora</h4>
+        <p>Fortalece tu enfoque y resiliencia para rendir al máximo bajo presión.</p>
+      </div>
+      <div class="card">
+        <h4>🏆 Torneos & Visorias</h4>
+        <p>Compite en torneos regionales y participa en visorias con oportunidades profesionales.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <h3 class="section-title">Contáctanos</h3>
+    <form>
+      <input type="text" placeholder="Nombre completo" required>
+      <input type="email" placeholder="Correo electrónico" required>
+      <input type="tel" placeholder="Teléfono" required>
+      <textarea placeholder="Cuéntanos en qué programa estás interesado..."></textarea>
+      <button type="submit">Enviar Solicitud</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Academia de Béisbol ProStrike | Todos los derechos reservados</p>
+    <p>📍 Av. del Deporte #123, Ciudad Béisbol | 📞 (555) 123-4567 | ✉️ <a href="mailto:contacto@prostrike.com">contacto@prostrike.com</a></p>
+  </footer>
+
+</body>
+</html>
+
+
